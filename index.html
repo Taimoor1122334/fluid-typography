@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern fluid typography editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Modern fluid typography editor</h1>
+            <nav>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="main-content">
+                <div class="controls-panel">
+                    <div class="control-group">
+                        <label for="rootFontSize">
+                            <span class="label-text">Root font size</span>
+                            <span class="label-unit">px</span>
+                        </label>
+                        <input type="number" id="rootFontSize" value="16" min="1" step="1">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="minSize">
+                            <span class="label-text">Min size</span>
+                            <span class="label-unit">px</span>
+                        </label>
+                        <input type="number" id="minSize" value="24" min="1" step="1">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="maxSize">
+                            <span class="label-text">Max size</span>
+                            <span class="label-unit">px</span>
+                        </label>
+                        <input type="number" id="maxSize" value="36" min="1" step="1">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="fluidSize">
+                            <span class="label-text">Fluid size</span>
+                            <span class="label-unit">vw</span>
+                        </label>
+                        <input type="number" id="fluidSize" value="2" min="0" step="0.1">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="relativeSize">
+                            <span class="label-text">Relative size</span>
+                            <span class="label-unit">rem</span>
+                        </label>
+                        <input type="number" id="relativeSize" value="1" min="0" step="0.1">
+                    </div>
+                </div>
+
+                <div class="graph-panel">
+                    <div class="clamp-display">
+                        <div class="clamp-code" id="clampCode">
+                            <code id="clampValue">clamp(1.5rem, 2vw + 1rem, 2.25rem);</code>
+                        </div>
+                        <button class="copy-btn" id="copyBtn" title="Copy to clipboard">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5.5 3.5V1.5C5.5 1.22386 5.72386 1 6 1H12.5C12.7761 1 13 1.22386 13 1.5V8.5C13 8.77614 12.7761 9 12.5 9H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M3.5 5.5H10.5C11.0523 5.5 11.5 5.94772 11.5 6.5V13.5C11.5 14.0523 11.0523 14.5 10.5 14.5H3.5C2.94772 14.5 2.5 14.0523 2.5 13.5V6.5C2.5 5.94772 2.94772 5.5 3.5 5.5Z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            Copy
+                        </button>
+                    </div>
+                    <h2>GraphTable</h2>
+                    <div class="graph-info" id="graphInfo">
+                        <p>Min value <strong>(<span id="minValueDisplay">24px</span>)</strong> ends at <strong><span id="minEndDisplay">400</span> px</strong>. Max value <strong>(<span id="maxValueDisplay">36px</span>)</strong> starts at <strong><span id="maxStartDisplay">1000</span> px</strong>.</p>
+                    </div>
+                    <div class="graph-container">
+                        <canvas id="graphCanvas"></canvas>
+                    </div>
+                  
+                </div>
+
+                <div class="output-panel">
+                <div class="clamp-display">
+                    <div class="clamp-code" id="clampCode">
+                        <code id="clampValue">clamp(1.5rem, 2vw + 1rem, 2.25rem);</code>
+                    </div>
+                    <button class="copy-btn" id="copyBtn" title="Copy to clipboard">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5.5 3.5V1.5C5.5 1.22386 5.72386 1 6 1H12.5C12.7761 1 13 1.22386 13 1.5V8.5C13 8.77614 12.7761 9 12.5 9H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M3.5 5.5H10.5C11.0523 5.5 11.5 5.94772 11.5 6.5V13.5C11.5 14.0523 11.0523 14.5 10.5 14.5H3.5C2.94772 14.5 2.5 14.0523 2.5 13.5V6.5C2.5 5.94772 2.94772 5.5 3.5 5.5Z" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+
+                <div class="code-block">
+                    <pre><code id="codeBlock">clamp(1.5rem, 2vw + 1rem, 2.25rem);</code></pre>
+                </div>
+
+                <div class="share-link">
+                    <button class="copy-link-btn" id="copyLinkBtn" title="Copy shareable link">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 2V6M8 6H4M8 6H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M4 10V13.5C4 13.7761 4.22386 14 4.5 14H11.5C11.7761 14 12 13.7761 12 13.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        Copy link
+                    </button>
+                    <span class="link-url" id="linkUrl">https://modern-fluid-typography.vercel.app?rootFontSize=16&minSize=24&fluidSize=2&relativeSize=1&maxSize=36</span>
+                </div>
+                </div>
+
+           
+        </main>
+
+       
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
